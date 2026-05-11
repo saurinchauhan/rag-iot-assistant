@@ -1,0 +1,12 @@
+{"id": "mqtt_qos2", "question": "How does MQTT QoS 2 work?", "expected_keywords": ["exactly once", "PUBREC", "PUBREL", "PUBCOMP"], "source_filter": null}
+{"id": "device_shadows", "question": "What is an AWS IoT device shadow?", "expected_keywords": ["shadow", "desired", "reported", "delta", "JSON"], "source_filter": "aws_iot"}
+{"id": "mqtt_qos_levels", "question": "What are the three MQTT QoS levels?", "expected_keywords": ["at most once", "at least once", "exactly once"], "source_filter": null}
+{"id": "aws_iot_core", "question": "What is AWS IoT Core?", "expected_keywords": ["managed", "cloud", "MQTT", "HTTP", "devices"], "source_filter": "aws_iot"}
+{"id": "tls_certificates", "question": "How does AWS IoT Core use TLS certificates for authentication?", "expected_keywords": ["X.509", "certificate", "private key", "mutual TLS", "authentication"], "source_filter": "aws_iot"}
+{"id": "rules_engine", "question": "What can the AWS IoT Rules Engine do?", "expected_keywords": ["SQL", "topic", "action", "Lambda", "DynamoDB", "S3"], "source_filter": "aws_iot"}
+{"id": "mqtt_retain", "question": "What is a retained message in MQTT?", "expected_keywords": ["retained", "last known", "new subscriber", "broker"], "source_filter": null}
+{"id": "mqtt_will", "question": "What is the MQTT Last Will and Testament?", "expected_keywords": ["will", "disconnect", "abnormal", "testament", "broker"], "source_filter": null}
+{"id": "thing_types", "question": "What are AWS IoT Thing Types?", "expected_keywords": ["thing type", "attributes", "registry", "categorize"], "source_filter": "aws_iot"}
+{"id": "greengrass", "question": "What is AWS IoT Greengrass?", "expected_keywords": ["edge", "Lambda", "local", "offline", "Greengrass"], "source_filter": "aws_iot"}
+{"id": "mqtt_broker", "question": "What is the role of an MQTT broker?", "expected_keywords": ["broker", "publish", "subscribe", "topic", "client"], "source_filter": null}
+{"id": "iot_security", "question": "How does AWS IoT Core handle device security?", "expected_keywords": ["certificate", "policy", "IAM", "authorization", "authentication"], "source_filter": "aws_iot"}

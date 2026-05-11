@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IoT Documentation Assistant</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body x-data="chatApp()" x-init="init()">
+
+  <header>
+    <div class="header-inner">
+      <h1>IoT Documentation Assistant</h1>
+      <span class="status-badge" :class="health">&#9679; <span x-text="healthText"></span></span>
+    </div>
+  </header>
+
+  <main>
+    <div class="messages" id="messages">
+      <template x-if="messages.length === 0">
+        <div class="empty-state">
+          Ask anything about MQTT, AWS IoT Core, device shadows, Greengrass, and more.
+        </div>
+      </template>
+
+      <template x-for="msg in messages" :key="msg.id">
+        <div class="message" :class="msg.role">
+          <div class="bubble">
+            <div class="content" x-html="msg.html"></div>
+
+            <template x-if="msg.citations && msg.citations.length > 0">
+              <div class="citations">
+                <div class="citations-label">Sources</div>
+                <ul>
+                  <template x-for="c in msg.citations" :key="c.ref">
+                    <li>
+                      <span class="ref-num" x-text="'[' + c.ref + ']'"></span>
+                      <a :href="c.url" target="_blank" rel="noopener" x-text="c.title || c.url"></a>
+                      <template x-if="c.section">
+                        <span class="section-label" x-text="c.section"></span>
+                      </template>
+                    </li>
+                  </template>
+                </ul>
+              </div>
+            </template>
+          </div>
+        </div>
+      </template>
+    </div>
+
+    <form class="input-area" @submit.prevent="send()">
+      <div class="input-row">
+        <textarea
+          x-model="question"
+          placeholder="Ask about IoT..."
+          rows="2"
+          :disabled="loading"
+          @keydown.enter.exact.prevent="send()"
+          @keydown.enter.shift.exact="/* allow newline */"
+        ></textarea>
+        <button type="submit" :disabled="loading || !question.trim()">
+          <span x-show="!loading">Ask</span>
+          <span x-show="loading" x-cloak>&#8226;&#8226;&#8226;</span>
+        </button>
+      </div>
+      <div class="options-row">
+        <label class="opt-label">
+          <input type="checkbox" x-model="useStream"> Stream
+        </label>
+        <label class="opt-label">
+          k&nbsp;<input type="number" x-model.number="k" min="1" max="20" class="opt-num">
+        </label>
+        <input
+          type="text"
+          x-model="sourceFilter"
+          placeholder="source filter (e.g. aws_iot)"
+          class="opt-source"
+        >
+      </div>
+    </form>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

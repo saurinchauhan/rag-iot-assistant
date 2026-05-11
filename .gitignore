@@ -1,0 +1,66 @@
+# ── Environment & Secrets ─────────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyd
+*.pyo
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+wheels/
+
+# ── Virtual environment ────────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ── Testing & coverage ────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# ── Evaluation reports (generated output) ────────────────────────────────────
+evaluation/reports/*.json
+# keep the placeholder so the directory is tracked
+!evaluation/reports/.gitkeep
+
+# ── Alembic ───────────────────────────────────────────────────────────────────
+# Generated migration files are intentionally committed; ignore only bytecode
+backend/db/migrations/__pycache__/
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── macOS ─────────────────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ── Windows ───────────────────────────────────────────────────────────────────
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ── IDE / editor ──────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ── Claude Code local settings (project settings in .claude/ are committed) ───
+.claude/settings.local.json
+
+# ── Docker overrides ──────────────────────────────────────────────────────────
+docker-compose.override.yml
+docker-compose.local.yml
